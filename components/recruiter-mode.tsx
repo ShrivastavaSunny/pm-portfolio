@@ -2,6 +2,7 @@
 
 import { createContext, useContext, useEffect, useRef, useState } from "react";
 import { achievements, profile } from "@/lib/portfolio";
+import { withBasePath } from "@/lib/paths";
 
 type RecruiterModeContextValue = {
   active: boolean;
@@ -109,7 +110,7 @@ export function RecruiterModeProvider({ children }: Readonly<{ children: React.R
               <p><b>AI/ML:</b> GenAI, OCR, Gemini and Claude familiarity; AI/ML product work shown as exploration</p>
             </div>
             <div className="recruiter-actions">
-              <a className="button button-dark" href="/assets/resume.pdf" rel="noopener" target="_blank">
+              <a className="button button-dark" href={withBasePath("/assets/resume.pdf")} rel="noopener" target="_blank">
                 Download resume <span>↗</span>
               </a>
               <a className="button button-light" href={profile.linkedIn} rel="noopener noreferrer" target="_blank">

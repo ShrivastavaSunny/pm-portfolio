@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { calculateBinaryMetrics, calculateRice, estimateMonthlyCost, rankByRice } from "../lib/metrics";
 import type { PrioritizationOption } from "../lib/metrics";
 import { achievements, certificates, professionalProjects } from "../lib/portfolio";
+import { withBasePath } from "../lib/paths";
 
 describe("portfolio product behavior", () => {
   it("keeps professional outcomes evidence-based", () => {
@@ -18,6 +19,11 @@ describe("portfolio product behavior", () => {
       href.startsWith("/assets/certificates/")
       && existsSync(resolve(process.cwd(), "public", href.slice(1)))
     ))).toBe(true);
+  });
+
+  it("adds the configured Pages base path without changing local URLs", () => {
+    expect(withBasePath("/assets/resume.pdf", "/pm-portfolio")).toBe("/pm-portfolio/assets/resume.pdf");
+    expect(withBasePath("/assets/resume.pdf", "")).toBe("/assets/resume.pdf");
   });
 
   it("calculates RICE scores and rejects invalid effort or confidence", () => {

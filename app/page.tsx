@@ -2,6 +2,7 @@ import { AdvancedPlayground, ArchitectureExplorer, MetricsLab, PrioritizationSim
 import { ContactForm, RiceCalculator } from "@/components/forms";
 import { DocumentationVault } from "@/components/documentation-vault";
 import { ImpactCounter } from "@/components/impact-counter";
+import { withBasePath } from "@/lib/paths";
 import { RecruiterModeButton, RecruiterModeProvider } from "@/components/recruiter-mode";
 import { RevealObserver } from "@/components/reveal-observer";
 import { SceneCanvas } from "@/components/scene-canvas";
@@ -62,7 +63,7 @@ export default function HomePage() {
         </nav>
         <div className="nav-actions">
           <RecruiterModeButton />
-          <a className="nav-contact" href="/assets/resume.pdf" rel="noopener" target="_blank">Resume <span>↗</span></a>
+          <a className="nav-contact" href={withBasePath("/assets/resume.pdf")} rel="noopener" target="_blank">Resume <span>↗</span></a>
         </div>
       </header>
 
@@ -81,7 +82,7 @@ export default function HomePage() {
             </p>
             <div className="hero-actions reveal">
               <a className="button button-dark" href="#work">Explore my work <span>↓</span></a>
-              <a className="button button-light" href="/assets/resume.pdf" rel="noopener" target="_blank">Download resume <span>↗</span></a>
+              <a className="button button-light" href={withBasePath("/assets/resume.pdf")} rel="noopener" target="_blank">Download resume <span>↗</span></a>
               <a className="button button-quiet" href="#contact">Let’s connect <span>↘</span></a>
             </div>
           </div>
@@ -351,7 +352,7 @@ export default function HomePage() {
           <div className="resume-card">
             <div><p className="section-label">12 / Resume</p><h2 id="resume-title">{profile.name}</h2><p>Software engineering experience · Transitioning toward AI/ML Technical Product Management</p></div>
             <div className="resume-actions">
-              <a className="button button-dark" href="/assets/resume.pdf" rel="noopener" target="_blank">View / download PDF <span>↗</span></a>
+              <a className="button button-dark" href={withBasePath("/assets/resume.pdf")} rel="noopener" target="_blank">View / download PDF <span>↗</span></a>
               <a href={profile.linkedIn} rel="noopener noreferrer" target="_blank">LinkedIn profile ↗</a>
             </div>
           </div>
@@ -374,7 +375,7 @@ export default function HomePage() {
 
       <footer className="footer shell">
         <p>© 2026 {profile.name}</p>
-        <div><a href={profile.linkedIn} rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href={`mailto:${profile.email}`}>Email ↗</a><a href="/assets/resume.pdf" rel="noopener" target="_blank">Resume ↗</a></div>
+        <div><a href={profile.linkedIn} rel="noopener noreferrer" target="_blank">LinkedIn ↗</a><a href={`mailto:${profile.email}`}>Email ↗</a><a href={withBasePath("/assets/resume.pdf")} rel="noopener" target="_blank">Resume ↗</a></div>
       </footer>
       <RevealObserver />
     </RecruiterModeProvider>

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { useRecruiterMode } from "@/components/recruiter-mode";
+import { withBasePath } from "@/lib/paths";
 
 const capabilities = [
   ["Product strategy", "STRATEGY", "01", "chip-signal"],
@@ -183,7 +184,7 @@ export function SceneCanvas() {
         </button>
       ))}
       <div className="portrait-frame">
-        <img alt="Shashi Ranjan Kumar" decoding="async" fetchPriority="high" src="/assets/profile.jpeg" />
+        <img alt="Shashi Ranjan Kumar" decoding="async" fetchPriority="high" src={withBasePath("/assets/profile.jpeg")} />
         <div className="portrait-label"><span>Gurgaon, India</span><span>28.4595° N</span></div>
       </div>
       <div className="float-card float-card-top">

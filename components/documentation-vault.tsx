@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { certificates, independentProjects, professionalProjects } from "@/lib/portfolio";
+import { withBasePath } from "@/lib/paths";
 
 const conceptualDocs = [
   {
@@ -58,14 +59,14 @@ export function DocumentationVault() {
           <article className="vault-card">
             <span className="thesis-index">CAREER · PDF</span><h3>Professional resume</h3>
             <p>Current role, experience, skills and resume-listed outcomes.</p>
-            <a className="text-action" href="/assets/resume.pdf" rel="noopener" target="_blank">View or download resume ↗</a>
+            <a className="text-action" href={withBasePath("/assets/resume.pdf")} rel="noopener" target="_blank">View or download resume ↗</a>
           </article>
         )}
         {certificates.map((item) => matches(item.title, "Certificates", item.label) && (
           <article className="vault-card" key={item.href}>
             <span className="thesis-index">CERTIFICATE · PDF</span><h3>{item.title}</h3>
             <p>{item.label}</p>
-            <a className="text-action" href={item.href} rel="noopener" target="_blank">View certificate ↗</a>
+            <a className="text-action" href={withBasePath(item.href)} rel="noopener" target="_blank">View certificate ↗</a>
           </article>
         ))}
         {professionalProjects.map((item) => matches(item.title, "Professional work", item.description) && (
