@@ -3,7 +3,7 @@ import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import { calculateBinaryMetrics, calculateRice, estimateMonthlyCost, rankByRice } from "../lib/metrics";
 import type { PrioritizationOption } from "../lib/metrics";
-import { achievements, certificates, professionalProjects } from "../lib/portfolio";
+import { achievements, certificates, independentProjects, professionalProjects } from "../lib/portfolio";
 import { withBasePath } from "../lib/paths";
 
 describe("portfolio product behavior", () => {
@@ -19,6 +19,14 @@ describe("portfolio product behavior", () => {
       href.startsWith("/assets/certificates/")
       && existsSync(resolve(process.cwd(), "public", href.slice(1)))
     ))).toBe(true);
+  });
+
+  it("labels the Urban Company concept and its evidence limitations", () => {
+    const project = independentProjects.find(({ name }) => name === "Urban Company Repeat Booking");
+    expect(project?.href).toBe("https://dist-pink-one-67.vercel.app/");
+    expect(project?.note).toContain("not affiliated with or integrated into Urban Company");
+    expect(project?.evidence).toContain("non-human-validated");
+    expect(project?.evidence).toContain("No causal repeat-booking lift");
   });
 
   it("adds the configured Pages base path without changing local URLs", () => {

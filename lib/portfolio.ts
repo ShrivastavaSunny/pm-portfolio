@@ -140,7 +140,20 @@ export const certificates = [
   },
 ];
 
-export const independentProjects = [
+export const independentProjects: {
+  name: string;
+  type: string;
+  href: string;
+  note: string;
+  evidence?: string;
+}[] = [
+  {
+    name: "Urban Company Repeat Booking",
+    type: "Independent product discovery · 90-day home-care planner",
+    href: "https://dist-pink-one-67.vercel.app/",
+    note: "A customer-controlled concept that organizes needs users already identified. It is not affiliated with or integrated into Urban Company and does not place bookings.",
+    evidence: "Exploratory evidence includes 856 deduplicated Apple App Store and Google Play reviews with AI-generated, non-human-validated labels, plus five user-reported interviews that have not been independently audited. No causal repeat-booking lift or validated usability result is claimed.",
+  },
   {
     name: "Zomato Lite",
     type: "Food-ordering interface prototype",

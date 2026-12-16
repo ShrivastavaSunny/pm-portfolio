@@ -148,6 +148,12 @@ export default function HomePage() {
                 <article className="independent-project-card" key={project.name}>
                   <span className="thesis-index">PROJECT PREVIEW · INDEPENDENT</span>
                   <h3>{project.name}</h3><p>{project.type}. {project.note}</p>
+                  {project.evidence && (
+                    <details className="project-details">
+                      <summary>Research notes <span>＋</span></summary>
+                      <dl><dt>Evidence & limits</dt><dd>{project.evidence}</dd></dl>
+                    </details>
+                  )}
                   <a className="text-action" href={project.href} rel="noopener noreferrer" target="_blank">Open live preview ↗</a>
                 </article>
               ))}

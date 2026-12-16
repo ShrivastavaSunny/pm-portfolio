@@ -37,7 +37,7 @@ export function DocumentationVault() {
     matches("Resume", "Resume", "Professional resume"),
     ...certificates.map((item) => matches(item.title, "Certificates", item.label)),
     ...professionalProjects.map((item) => matches(item.title, "Professional work", item.description)),
-    ...independentProjects.map((item) => matches(item.name, "Independent projects", item.type)),
+    ...independentProjects.map((item) => matches(item.name, "Independent projects", `${item.type} ${item.note} ${item.evidence ?? ""}`)),
     ...conceptualDocs.map((item) => matches(item.title, item.category, item.description)),
   ].some(Boolean);
 
@@ -79,10 +79,16 @@ export function DocumentationVault() {
             </details>
           </article>
         ))}
-        {independentProjects.map((item) => matches(item.name, "Independent projects", item.type) && (
+        {independentProjects.map((item) => matches(item.name, "Independent projects", `${item.type} ${item.note} ${item.evidence ?? ""}`) && (
           <article className="vault-card" key={item.href}>
             <span className="thesis-index">INDEPENDENT PROJECT · EXTERNAL PREVIEW</span><h3>{item.name}</h3>
             <p>{item.type}. {item.note}</p>
+            {item.evidence && (
+              <details className="vault-preview">
+                <summary>Research notes <span>＋</span></summary>
+                <p>{item.evidence}</p>
+              </details>
+            )}
             <a className="text-action" href={item.href} rel="noopener noreferrer" target="_blank">Open project preview ↗</a>
           </article>
         ))}
